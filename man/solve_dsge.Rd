@@ -7,20 +7,23 @@
 solve_dsge(model, params = NULL, shock_sd = NULL, tol = 1e-06, order = 1L)
 }
 \arguments{
-\item{model}{A \code{dsge_model} or \code{dsgenl_model} object.}
+\item{model}{A \code{dsge_model} or \code{dsgenl_model} object, or a Dynare model
+imported with \code{\link[=read_dynare]{read_dynare()}}.}
 
 \item{params}{Named numeric vector of parameter values. If \code{NULL},
-uses the model's fixed and start values.}
+uses the model's fixed and start values (for an imported Dynare model,
+its calibration).}
 
 \item{shock_sd}{Named numeric vector of shock standard deviations.
-If \code{NULL}, defaults to 1 for all shocks.}
+If \code{NULL}, defaults to 1 for all shocks (for an imported Dynare model,
+the standard deviations from its \code{shocks} block).}
 
 \item{tol}{Tolerance for classifying eigenvalues as stable (|lambda| < 1 + tol).
 Default is 1e-6.}
 
-\item{order}{Integer. Approximation order: 1 (default) for first-order,
-2 for second-order perturbation. Second-order is only available for
-nonlinear models (\code{dsgenl_model}).}
+\item{order}{Integer. Approximation order: 1 (default), 2 for second-order,
+or 3 for third-order perturbation. Orders 2 and 3 require a
+\code{dsgenl_model}.}
 }
 \value{
 An object of class \code{"dsge_solution"} containing:
@@ -43,9 +46,15 @@ nonlinear models (\code{dsgenl_model}). For nonlinear models, the steady
 state is computed and the model is linearized automatically.
 }
 \details{
-The method forms a companion system from the structural matrices and
-solves via undetermined coefficients iteration. Saddle-path stability
-requires that all eigenvalues of H have modulus less than 1.
+The stable solution is computed by cyclic reduction (as Dynare's
+\code{cycle_reduction} option); if that fails, for example with unit roots
+or a singular lead matrix, the stable deflating subspace of the model's
+matrix pencil is found with the inverse-free spectral divide of Bai,
+Demmel and Gu (1997), which needs no QZ decomposition; an
+undetermined-coefficients iteration is the last resort. As in Dynare,
+eigenvalues with modulus up to 1 + 1e-6 count as stable, so unit roots
+are allowed. Saddle-path stability requires that all eigenvalues of H
+have modulus below 1 + \code{tol}.
 
 For nonlinear models, the solver first computes the deterministic
 steady state, then linearizes the model via first-order Taylor

@@ -131,39 +131,39 @@ rbc_irfs <- irf(sol, periods = 40, se = FALSE)
 plot(rbc_irfs)
 
 ## ----bayes-priors, eval=FALSE-------------------------------------------------
-# my_priors <- list(
-#   beta  = prior("beta", shape1 = 95, shape2 = 5),
-#   kappa = prior("beta", shape1 = 30, shape2 = 70),
-#   psi   = prior("gamma", shape = 20, rate = 13.3),
-#   rhou  = prior("beta", shape1 = 70, shape2 = 20),
-#   rhog  = prior("beta", shape1 = 70, shape2 = 20)
-#   # shock SDs default to inv_gamma(0.01, 0.01)
-# )
+#  my_priors <- list(
+#    beta  = prior("beta", shape1 = 95, shape2 = 5),
+#    kappa = prior("beta", shape1 = 30, shape2 = 70),
+#    psi   = prior("gamma", shape = 20, rate = 13.3),
+#    rhou  = prior("beta", shape1 = 70, shape2 = 20),
+#    rhog  = prior("beta", shape1 = 70, shape2 = 20)
+#    # shock SDs default to inv_gamma(0.01, 0.01)
+#  )
 
 ## ----bayes-estimate, eval=FALSE-----------------------------------------------
-# fit_bayes <- bayes_dsge(nk, data = nk_dat, priors = my_priors,
-#                         chains = 2, iter = 10000, warmup = 5000,
-#                         seed = 42)
-# 
-# summary(fit_bayes)  # posterior table with ESS, R-hat, MCSE
+#  fit_bayes <- bayes_dsge(nk, data = nk_dat, priors = my_priors,
+#                          chains = 2, iter = 10000, warmup = 5000,
+#                          seed = 42)
+#  
+#  summary(fit_bayes)  # posterior table with ESS, R-hat, MCSE
 
 ## ----bayes-diag, eval=FALSE---------------------------------------------------
-# # MCMC diagnostics
-# plot(fit_bayes, type = "trace")            # trace plots (all chains)
-# plot(fit_bayes, type = "density")          # posterior density + prior overlay
-# plot(fit_bayes, type = "prior_posterior")   # dedicated prior-vs-posterior comparison
-# plot(fit_bayes, type = "running_mean")     # cumulative mean convergence
-# plot(fit_bayes, type = "acf")              # autocorrelation diagnostics
-# plot(fit_bayes, type = "pairs")            # pairwise scatter + correlations
-# plot(fit_bayes, type = "all")              # combined trace + density panel
-# 
-# # Parameter selection (works with all types above)
-# plot(fit_bayes, type = "trace", pars = c("kappa", "psi"))
-# plot(fit_bayes, type = "density", pars = "rhou")
-# 
-# # Posterior IRFs with credible bands
-# plot(fit_bayes, type = "irf", periods = 12, n_draws = 500)
-# # Or equivalently:
-# bayes_irfs <- irf(fit_bayes, periods = 12, n_draws = 500)
-# plot(bayes_irfs)
+#  # MCMC diagnostics
+#  plot(fit_bayes, type = "trace")            # trace plots (all chains)
+#  plot(fit_bayes, type = "density")          # posterior density + prior overlay
+#  plot(fit_bayes, type = "prior_posterior")   # dedicated prior-vs-posterior comparison
+#  plot(fit_bayes, type = "running_mean")     # cumulative mean convergence
+#  plot(fit_bayes, type = "acf")              # autocorrelation diagnostics
+#  plot(fit_bayes, type = "pairs")            # pairwise scatter + correlations
+#  plot(fit_bayes, type = "all")              # combined trace + density panel
+#  
+#  # Parameter selection (works with all types above)
+#  plot(fit_bayes, type = "trace", pars = c("kappa", "psi"))
+#  plot(fit_bayes, type = "density", pars = "rhou")
+#  
+#  # Posterior IRFs with credible bands
+#  plot(fit_bayes, type = "irf", periods = 12, n_draws = 500)
+#  # Or equivalently:
+#  bayes_irfs <- irf(fit_bayes, periods = 12, n_draws = 500)
+#  plot(bayes_irfs)
 
